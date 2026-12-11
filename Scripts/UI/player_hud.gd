@@ -3,6 +3,8 @@ extends Control
 @onready var health_bar: ProgressBar = $MarginContainer/HealthContainer/VBoxContainer/HealthBar
 @onready var slot_container: VBoxContainer = $MarginContainer/InvContainer/InvSlots
 
+@onready var inv1: Label = $MarginContainer/InvContainer/InvSlots/Item1
+
 var INV_SLOTS_LABELS: Dictionary = { 0: null }
 var inv_slots: Dictionary = {}
 var cur_inv_slot_n: int = 0
@@ -13,6 +15,10 @@ signal inv_slot_changed(slot: int)
 func _ready() -> void:
 	_set_health_lvl(100)
 	_set_inv_slot_labels()
+	var sb: StyleBoxFlat = inv1.get_theme_stylebox("Normal")
+	print(sb.border_color)
+	#sb.set_border_width(SIDE_TOP, 10)
+	sb.bg_color = Color.RED
 
 func inv_space_avail() -> bool:
 	return (n_slots_filled < ( len(INV_SLOTS_LABELS.keys()) - 1))

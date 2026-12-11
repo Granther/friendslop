@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://yaha4o0vdujv" path="res://Scripts/UI/player_hud.gd" id="1_str3p"]
 
+[sub_resource type="Theme" id="Theme_str3p"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_str3p"]
+bg_color = Color(0.28118682, 0.2811869, 0.28118676, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+
 [node name="PlayerHUD" type="Control" unique_id=665183185]
 layout_mode = 3
 anchors_preset = 15
@@ -56,17 +66,16 @@ theme_override_constants/separation = 9
 
 [node name="Item1" type="Label" parent="MarginContainer/InvContainer/InvSlots" unique_id=1763408791]
 layout_mode = 2
-text = "item 1"
+theme = SubResource("Theme_str3p")
+theme_override_styles/normal = SubResource("StyleBoxFlat_str3p")
 horizontal_alignment = 1
 
 [node name="Item2" type="Label" parent="MarginContainer/InvContainer/InvSlots" unique_id=2061624216]
 layout_mode = 2
-text = "item 2"
 horizontal_alignment = 1
 
 [node name="Item3" type="Label" parent="MarginContainer/InvContainer/InvSlots" unique_id=404539483]
 layout_mode = 2
-text = "item 3"
 horizontal_alignment = 1
 
 [node name="Control" type="Control" parent="." unique_id=1430680740]

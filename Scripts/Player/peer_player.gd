@@ -41,7 +41,6 @@ func _inv_pickup(peer_id: int, item: ResPreloader.ITEM):
 	#inv_item.picked_up()
 	#inv_item.global_position = right_hand_obj_marker.global_position
 
-
 # so, every peer_player has a cooresponding ctrl_player
 # so we need to have peer_player be linked to the properties of its corresponding ctrler
 # but, how do we link if the node isnt local? 
