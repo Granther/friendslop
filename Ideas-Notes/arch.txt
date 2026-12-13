@@ -91,3 +91,14 @@ Client -> Update -> Server -> Change internal GS -> Share with all peers except 
 Ok, so we pickup item on client 1, item 1, and register the item, on all peers we want to delete the ground item and 
 
 We need a robust syncing system to add new features under.
+
+We could check that the player pos it at the desired one at the end? Or,
+So, we press a key, as a client and it sends that input to the server, then the server distribs to clients 
+
+Must send when pressed and released. right? 
+Say we send when press 'w' and then we send when unpressed. So, we assume player walking the whole time. but, what if packet gets lost for unpressed 'w'? Player will keep walking on other clients until client gets update packet which will set player back to real pos. Would it be too much to send the desired state with ever keypress? I dont think so, because we were about to send the pos and rot like 300x a sec anyways lol
+
+We can still use the other system for changing gs that we already have etc
+We could just pass the input vector? It would be easier, because what if we are pressing muliple keys, could also just pile them up etc. But, I think we are loosing the state here, do we have to keep track of the order etc?
+
+Say we are going north-east, so we have a 45 deg vector, we pass this as the relative 
